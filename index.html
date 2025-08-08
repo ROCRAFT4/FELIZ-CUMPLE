@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Belén</title>
+    <style>
+        /* Estilos generales con la paleta azul y rosa */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f8bbd0 0%, #e1f5fe 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #3949ab;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor de la carta cerrada */
+        .carta-cerrada {
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(135deg, #e91e63 0%, #3949ab 100%);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .carta-cerrada:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .carta-cerrada h2 {
+            color: white;
+            font-size: 1.8rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Contenedor de la carta abierta */
+        .carta-abierta {
+            width: 0;
+            height: 0;
+            background-color: white;
+            border-radius: 10px;
+            padding: 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transition: all 0.8s ease;
+            opacity: 0;
+        }
+
+        .carta-abierta.visible {
+            width: 80%;
+            max-width: 600px;
+            height: auto;
+            min-height: 400px;
+            padding: 40px;
+            opacity: 1;
+            margin-top: 20px;
+        }
+
+        .contenido-carta {
+            opacity: 0;
+            transition: opacity 1s ease;
+            transition-delay: 0.5s;
+        }
+
+        .carta-abierta.visible .contenido-carta {
+            opacity: 1;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            color: #e91e63;
+            text-shadow: 2px 2px 4px rgba(57, 73, 171, 0.2);
+            background: linear-gradient(to right, #3949ab, #e91e63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #3949ab;
+            text-align: center;
+        }
+
+        .nombre {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #e91e63;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: pulse 2s infinite;
+            text-align: center;
+        }
+
+        .corazon {
+            color: #e91e63;
+            font-size: 2rem;
+            animation: latido 1.5s infinite;
+            display: inline-block;
+        }
+
+        .mensaje-especial {
+            background: linear-gradient(135deg, #e1f5fe 0%, #f8bbd0 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #e91e63;
+            border-right: 5px solid #3949ab;
+        }
+
+        .confeti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #e91e63;
+            opacity: 0;
+            animation: caer 5s linear infinite;
+        }
+
+        .confeti:nth-child(2n) {
+            background-color: #3949ab;
+        }
+
+        .confeti:nth-child(3n) {
+            background-color: #ffeb3b;
+        }
+
+        .firma {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 2rem;
+            color: #e91e63;
+            text-align: right;
+            margin-top: 40px;
+        }
+
+        /* Animaciones */
+        @keyframes latido {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes caer {
+            0% { 
+                transform: translateY(-100px) rotate(0deg); 
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh) rotate(360deg); 
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .nombre { font-size: 2.5rem; }
+            p { font-size: 1.1rem; }
+            .carta-abierta.visible { width: 90%; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="carta-cerrada" id="cartaCerrada">
+        <h2>Haz clic para abrir tu carta <span class="corazon">❤</span></h2>
+    </div>
+
+    <div class="carta-abierta" id="cartaAbierta">
+        <div class="contenido-carta">
+            <h1>¡Feliz Cumpleaños!</h1>
+            
+            <div class="nombre">Belén</div>
+            
+            <p>feli cumpleaños bell</p>
+            
+            <div class="mensaje-especial">
+                <p>Querida Belén</p>
+                <p>En este día tan especial, quiero que sepas lo importante que eres para mí.</p>
+                <p>Cada momento a tu lado es un regalo que atesoro profundamente.</p>
+                <p>GRACIAS POR TODO</p>
+                <p><span class="corazon">❤</span> Eres la estrella que ilumina mis días <span class="corazon">❤</span></p>
+            </div>
+            
+            <p></p>
+            
+            <div class="firma">Con todo mi amor</div>
+        </div>
+    </div>
+
+    <!-- Confeti -->
+    <div id="confetiContainer"></div>
+
+    <script>
+        // Abrir carta
+        document.getElementById('cartaCerrada').addEventListener('click', function() {
+            this.style.transform = 'translateY(-50px)';
+            this.style.opacity = '0';
+            setTimeout(() => {
+                this.style.display = 'none';
+                document.getElementById('cartaAbierta').classList.add('visible');
+                crearConfeti();
+            }, 500);
+        });
+
+        // Crear confeti
+        function crearConfeti() {
+            const container = document.getElementById('confetiContainer');
+            for (let i = 0; i < 100; i++) {
+                const confeti = document.createElement('div');
+                confeti.className = 'confeti';
+                confeti.style.left = Math.random() * 100 + 'vw';
+                confeti.style.animationDelay = Math.random() * 5 + 's';
+                confeti.style.animationDuration = 3 + Math.random() * 5 + 's';
+                confeti.style.width = 10 + Math.random() * 10 + 'px';
+                confeti.style.height = 10 + Math.random() * 10 + 'px';
+                confeti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                container.appendChild(confeti);
+            }
+        }
+
+        // Efecto de máquina de escribir
+        function typeWriter(element, text, i = 0) {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(() => typeWriter(element, text, i), 50);
+            }
+        }
+
+        // Opcional: Efecto de escritura en el mensaje especial
+        document.getElementById('cartaAbierta').addEventListener('transitionend', function() {
+            if (this.classList.contains('visible')) {
+                const mensaje = document.querySelector('.mensaje-especial p:first-child');
+                const textoOriginal = mensaje.innerHTML;
+                mensaje.innerHTML = '';
+                typeWriter(mensaje, textoOriginal);
+            }
+        });
+    </script>
+</body>
+</html>
